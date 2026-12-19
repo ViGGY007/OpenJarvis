@@ -527,8 +527,8 @@ export function CommandPalette() {
                       )}
                     </div>
 
-                    {/* Models for this provider (only show if key is set) */}
-                    {hasKey && (
+                    {/* Models for this provider (on web, keys live on the server, so always show) */}
+                    {(hasKey || !desktopKeyStorage) && (
                       <div className="ml-5 flex flex-col gap-1">
                         {provider.models.map((model) => {
                           const isActive = model.id === selectedModel;
