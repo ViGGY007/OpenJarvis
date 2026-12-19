@@ -15,7 +15,7 @@ services:
     # Pin a cloud model as well as the engine. The repository's default model
     # is local-only, so omitting this would make `jarvis serve` reject the
     # otherwise healthy cloud engine during startup.
-    dockerCommand: serve --host 0.0.0.0 --port 10000 --engine cloud --model gpt-4o-mini
+    dockerCommand: serve --host 0.0.0.0 --port 10000 --engine cloud --model openrouter/z-ai/glm-5.3:free
     healthCheckPath: /health
     autoDeploy: true
     envVars:
@@ -39,7 +39,9 @@ services:
       # key for every supported cloud provider.
       - key: OPENAI_API_KEY
         sync: false
-
+        
+      - key: OPENROUTER_API_KEY
+        sync: false
       # The free service filesystem is ephemeral. OpenJarvis state under this
       # directory is lost on every restart, spin-down, or deploy. See
       # docs/deployment/render.md before storing credentials or durable state.
