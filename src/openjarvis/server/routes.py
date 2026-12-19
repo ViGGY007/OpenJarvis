@@ -1249,7 +1249,7 @@ async def list_models(request: Request) -> ModelListResponse:
     # model) instead of [intelligence] default_model.
     active_model = getattr(request.app.state, "model", "")
     if active_model and active_model in model_ids:
-        model_ids = [active_model] + [m for m in model_ids if m != active_model]
+        model_ids = [active_model] + model_ids
 
     return ModelListResponse(
         data=[
