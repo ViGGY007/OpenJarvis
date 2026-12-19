@@ -66,6 +66,10 @@ const CLOUD_PROVIDERS: CloudProvider[] = [
     name: 'OpenRouter',
     envKey: 'OPENROUTER_API_KEY',
     models: [
+      { id: 'openrouter/z-ai/glm-5.3:free', desc: 'GLM 5.3 — free, reasoning + agents' },
+      { id: 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free', desc: 'Nemotron 3 Ultra — free, orchestration' },
+      { id: 'openrouter/prime-intellect/intellect-4:free', desc: 'INTELLECT-4 — free, agentic' },
+      { id: 'openrouter/google/gemma-4-31b-it:free', desc: 'Gemma 4 31B — free, general chat' },
       { id: 'openrouter/auto', desc: 'Auto — best model for the task' },
       { id: 'openrouter/anthropic/claude-sonnet-4.5', desc: 'Claude Sonnet 4.5 via OpenRouter' },
       { id: 'openrouter/deepseek/deepseek-r1-0528', desc: 'DeepSeek R1 via OpenRouter' },
