@@ -329,7 +329,10 @@ def serve(
         logger.debug("Engine instrumentation failed: %s", exc)
 
     # Discover models
-    all_engines = discover_engines(config)
+    # Explicit cloud-only mode (e.g. the Render free tier): don't merge publicly
+    # reachable engines such as NVIDIA NIM. They flood the model picker and
+    # route chats to endpoints that have no API key configured.
+    all_engines = [] if engine_key == "cloud" else discover_engines(config)
     all_models = discover_models(all_engines)
     for ek, model_ids in all_models.items():
         merge_discovered_models(ek, model_ids)
